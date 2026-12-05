@@ -7,9 +7,8 @@ Car.prototype.getMakeModel=function(){
 	return `${this.make} ${this.model}`;
 }
 
-
-//creating inheritance from Car
 SportsCar.prototype=Object.create(Car.prototype);
+SportsCar.prototype.constructor=SportsCar;
 
 function SportsCar(make,model,topSpeed){
 	Car.call(this,make,model);
@@ -17,11 +16,8 @@ function SportsCar(make,model,topSpeed){
 }
 
 SportsCar.prototype.getTopSpeed=function(){
-	return `${this.topSpeed}`;
+	return this.topSpeed;
 }
-
-
-
 
 // Do not change the code below
 window.Car = Car;
